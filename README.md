@@ -39,3 +39,17 @@ python3 digest_test.py
 - 매니페스트의 `size`·`digest` 와 실제 바이트가 다르면 클라이언트는 그 파일을 사용하지 않습니다.
 
 측정 환경: Ubuntu(WSL2), Python 3.14.4, FastMCP 4.2.6, 2026-12-01.
+
+## 제목용 한 화면 데모 (스킬 + 긴 작업)
+
+`title-demo.mjs` 는 한 번의 실행으로 두 가지를 보여 줍니다.
+
+1. `store-demo` 서버의 스킬을 `skills/list` 로 발견하고, 필요할 때만 `skills/read` 로 본문(389 bytes)을 읽어 다이제스트를 검증합니다.
+2. 공식 `@modelcontextprotocol/server-everything` 의 `simulate-research-query` 를 **Tasks 확장**(`io.modelcontextprotocol/tasks`, protocol 2026-07-28)으로 호출해 task 핸들을 받고, `tasks/get` 으로 4단계 상태를 따라갑니다.
+
+```bash
+npm i @modelcontextprotocol/client @modelcontextprotocol/ext-tasks
+node title-demo.mjs
+```
+
+측정 환경: Ubuntu(WSL2), Node 24.22.2, FastMCP 4.2.6, @modelcontextprotocol/client 2.4.0, 2026-12-01.
